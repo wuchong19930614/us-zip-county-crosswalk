@@ -59,6 +59,20 @@ Rows are sorted by descending published share, then ascending county code. Fract
 
 These counts use the published fractions. For the state threshold, sum all county shares within each state **before** applying 5%. For example, [82701](zip/827.json) has two South Dakota records worth 4.4% and 3.5%. Together they meet the threshold at 7.9%.
 
+### Reproduce the state-line analysis
+
+ZCTA 57648 is the closest split in this snapshot. North Dakota accounts for 51.1% and South Dakota for 48.9%. A join that keeps only the largest state drops almost half of this area.
+
+Run the [offline Python example](examples/state_lines.py) from the repository root to generate one row per cross-state area. The script sums county fractions with decimal arithmetic before applying any threshold.
+
+```sh
+python3 examples/state_lines.py > cross-state-zctas.csv
+```
+
+The CSV contains 134 two-state and three three-state areas. Read the first column as text so that 02861 keeps its leading zero. Shares are fractions of area, not population. Threshold counts go to standard error.
+
+[Explore the 50-state map, all three-state cases and the effect of changing the cutoff](https://quickwhere.com/research/zip-codes-crossing-state-lines/?utm_source=github&utm_medium=referral&utm_campaign=zcta_state_lines&utm_content=crosswalk_readme).
+
 ## Geography and sources
 
 This independent QuickWhere snapshot uses the U.S. Census Bureau's [2020 relationship files](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html). The publication date does not change the underlying 2020 ZCTA geography.
