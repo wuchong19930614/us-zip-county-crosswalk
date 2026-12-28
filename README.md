@@ -22,6 +22,21 @@ python3 examples/lookup.py 01011
 node examples/lookup.mjs 01011
 ```
 
+## Install from npm (planned for v1.0.1)
+
+```sh
+npm install us-zip-county-crosswalk
+```
+
+```js
+const crosswalk = require('us-zip-county-crosswalk');
+
+console.log(crosswalk['01011']);
+// [ { geoid: '25013', name: 'Hampden County', stateAbbr: 'MA', share: 0.775 },
+//   { geoid: '25015', name: 'Hampshire County', stateAbbr: 'MA', share: 0.225 } ]
+```
+
+In an ES module, use `import crosswalk from 'us-zip-county-crosswalk' with { type: 'json' };`. The package holds the same files as `data/` in this repository. It has no dependencies.
 ## Choose a file
 
 | Path | Format | Use |
