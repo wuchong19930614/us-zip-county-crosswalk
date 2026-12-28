@@ -1,0 +1,16 @@
+{
+  "name": "us-zip-county-crosswalk",
+  "version": "1.0.1",
+  "description": "ZIP Code (2020 Census ZCTA) to county crosswalk: 33,791 ZCTAs with county FIPS codes and land-area shares, as one JSON or CSV file.",
+  "keywords": ["zip code", "zcta", "county", "fips", "crosswalk", "census", "geography", "dataset"],
+  "homepage": "https://quickwhere.com/zip-code-to-county/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wuchong19930614/us-zip-county-crosswalk.git"
+  },
+  "bugs": "https://github.com/wuchong19930614/us-zip-county-crosswalk/issues",
+  "license": "CC0-1.0",
+  "author": "vito",
+  "main": "data/crosswalk.json",
+  "files": ["data/crosswalk.json", "data/crosswalk.csv"]
+}
