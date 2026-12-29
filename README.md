@@ -2,7 +2,13 @@
 
 Look up counties and county equivalents for **33,791 Census ZIP Code Tabulation Areas (ZCTAs)**. Each match includes a five-digit county FIPS code and the fraction of the ZIP Code area assigned to that county. The data covers the 50 states, DC, and records in AS, GU, MP, PR and VI.
 
-[Download CSV](https://raw.githubusercontent.com/wuchong19930614/us-zip-county-crosswalk/main/data/crosswalk.csv) · [Download JSON](https://raw.githubusercontent.com/wuchong19930614/us-zip-county-crosswalk/main/data/crosswalk.json) · [Try a lookup on QuickWhere](https://quickwhere.com/zip-code-to-county/)
+[Download CSV](https://github.com/wuchong19930614/us-zip-county-crosswalk/releases/download/v1.0.1/crosswalk.csv) · [Download JSON](https://github.com/wuchong19930614/us-zip-county-crosswalk/releases/download/v1.0.1/crosswalk.json) · [Try a lookup on QuickWhere](https://quickwhere.com/zip-code-to-county/)
+
+## Cite or verify version 1.0.1
+
+vito (2026). *U.S. ZIP Code to County Crosswalk (2020 Census ZCTAs)* (v1.0.1) [Data set]. Zenodo. [https://doi.org/10.5281/zenodo.25761243](https://doi.org/10.5281/zenodo.25761243)
+
+For a reproducible copy, download both data files above and [SHA256SUMS.txt](https://github.com/wuchong19930614/us-zip-county-crosswalk/releases/download/v1.0.1/SHA256SUMS.txt) into the same directory. Run `shasum -a 256 -c SHA256SUMS.txt` there. The Zenodo archive also includes the source files and examples.
 
 ## Example
 
@@ -22,21 +28,16 @@ python3 examples/lookup.py 01011
 node examples/lookup.mjs 01011
 ```
 
-## Install from npm (planned for v1.0.1)
+## Use the JSON download in Node.js
+
+Save `crosswalk.json` in your working directory. Keep the leading zero in the five-character lookup key.
 
 ```sh
-npm install us-zip-county-crosswalk
+node -e "console.log(require('./crosswalk.json')['01011'])"
 ```
 
-```js
-const crosswalk = require('us-zip-county-crosswalk');
+This prints both Massachusetts matches shown above. The lookup runs locally without installing dependencies.
 
-console.log(crosswalk['01011']);
-// [ { geoid: '25013', name: 'Hampden County', stateAbbr: 'MA', share: 0.775 },
-//   { geoid: '25015', name: 'Hampshire County', stateAbbr: 'MA', share: 0.225 } ]
-```
-
-In an ES module, use `import crosswalk from 'us-zip-county-crosswalk' with { type: 'json' };`. The package holds the same files as `data/` in this repository. It has no dependencies.
 ## Choose a file
 
 | Path | Format | Use |
